@@ -152,6 +152,19 @@
           "locked_into_opponent_user_id": "1124740547148763136",
           "declared_at": null,
           "declared_on_time": null,
+          "result": "lost",
+          "notes": "RESULT: lost to @Nels8951, @chandran 165.84 to @Nels8951 176.24. No lock recorded; chat unverified."
+        },
+        {
+          "week": 13,
+          "holder_user_id": "1124740547148763136",
+          "holder_display_name": "Nels8951",
+          "crowned_by": "beat_prior_holder",
+          "locked_player_id": null,
+          "locked_player_name": null,
+          "locked_into_opponent_user_id": "1133247206179442688",
+          "declared_at": null,
+          "declared_on_time": null,
           "result": null,
           "notes": "No lock recorded; chat unverified."
         }

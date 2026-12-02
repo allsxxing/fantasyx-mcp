@@ -144,7 +144,7 @@
     }
   ],
   "source": "sync-sleeper.mjs — https://api.sleeper.app",
-  "synced_at": "2026-11-25T22:04:30.166Z",
+  "synced_at": "2026-12-02T01:51:02.681Z",
   "roster_changes": {
     "vs_season": "2025",
     "departures": [
@@ -204,27 +204,27 @@
   "standings": [
     {
       "rank": 1,
-      "roster_id": 1,
-      "user_id": "1058575263971250176",
-      "display_name": "allsxxing",
-      "team_name": "A$H & TETTIES",
-      "wins": 8,
-      "losses": 3,
-      "ties": 0,
-      "points_for": 1707.22,
-      "points_against": 1426.2
-    },
-    {
-      "rank": 2,
       "roster_id": 5,
       "user_id": "1133247206179442688",
       "display_name": "nichigh",
       "team_name": null,
-      "wins": 8,
+      "wins": 9,
       "losses": 3,
       "ties": 0,
-      "points_for": 1686.56,
-      "points_against": 1546.9
+      "points_for": 1860.1,
+      "points_against": 1688.84
+    },
+    {
+      "rank": 2,
+      "roster_id": 1,
+      "user_id": "1058575263971250176",
+      "display_name": "allsxxing",
+      "team_name": "A$H & TETTIES",
+      "wins": 9,
+      "losses": 3,
+      "ties": 0,
+      "points_for": 1839.52,
+      "points_against": 1531.16
     },
     {
       "rank": 3,
@@ -232,11 +232,11 @@
       "user_id": "729199653513433088",
       "display_name": "trappat",
       "team_name": null,
-      "wins": 8,
+      "wins": 9,
       "losses": 3,
       "ties": 0,
-      "points_for": 1593.04,
-      "points_against": 1428.86
+      "points_for": 1781.04,
+      "points_against": 1598.48
     },
     {
       "rank": 4,
@@ -245,10 +245,10 @@
       "display_name": "Maxwellhiggens",
       "team_name": "",
       "wins": 7,
-      "losses": 4,
+      "losses": 5,
       "ties": 0,
-      "points_for": 1658.04,
-      "points_against": 1553.76
+      "points_for": 1799.98,
+      "points_against": 1727.3
     },
     {
       "rank": 5,
@@ -256,47 +256,47 @@
       "user_id": "855678858756734976",
       "display_name": "Tristanv10",
       "team_name": null,
-      "wins": 5,
+      "wins": 6,
       "losses": 6,
       "ties": 0,
-      "points_for": 1573.74,
-      "points_against": 1627.58
+      "points_for": 1713.54,
+      "points_against": 1694.92
     },
     {
       "rank": 6,
+      "roster_id": 9,
+      "user_id": "1124740547148763136",
+      "display_name": "Nels8951",
+      "team_name": null,
+      "wins": 5,
+      "losses": 7,
+      "ties": 0,
+      "points_for": 1838.34,
+      "points_against": 1802.99
+    },
+    {
+      "rank": 7,
       "roster_id": 6,
       "user_id": "744014760877662208",
       "display_name": "chandran",
       "team_name": "THE RULER",
       "wins": 5,
-      "losses": 6,
+      "losses": 7,
       "ties": 0,
-      "points_for": 1456.86,
-      "points_against": 1450.3
+      "points_for": 1622.7,
+      "points_against": 1626.54
     },
     {
-      "rank": 7,
+      "rank": 8,
       "roster_id": 7,
       "user_id": "1005194894908018688",
       "display_name": "kazeemfamuyide",
       "team_name": null,
       "wins": 5,
-      "losses": 6,
-      "ties": 0,
-      "points_for": 1434.14,
-      "points_against": 1539.72
-    },
-    {
-      "rank": 8,
-      "roster_id": 9,
-      "user_id": "1124740547148763136",
-      "display_name": "Nels8951",
-      "team_name": null,
-      "wins": 4,
       "losses": 7,
       "ties": 0,
-      "points_for": 1662.1,
-      "points_against": 1637.16
+      "points_for": 1501.48,
+      "points_against": 1679.52
     },
     {
       "rank": 9,
@@ -305,10 +305,10 @@
       "display_name": "AJk12",
       "team_name": "Griddy on ur mamas TDs",
       "wins": 3,
-      "losses": 8,
+      "losses": 9,
       "ties": 0,
-      "points_for": 1413.84,
-      "points_against": 1665.6
+      "points_for": 1518.8,
+      "points_against": 1797.9
     },
     {
       "rank": 10,
@@ -317,10 +317,10 @@
       "display_name": "anyfoolwilldo",
       "team_name": null,
       "wins": 2,
-      "losses": 9,
+      "losses": 10,
       "ties": 0,
-      "points_for": 1410.04,
-      "points_against": 1719.5
+      "points_for": 1579.66,
+      "points_against": 1907.5
     }
   ],
   "matchups": [
