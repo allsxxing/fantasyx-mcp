@@ -165,6 +165,18 @@
           "locked_into_opponent_user_id": "1133247206179442688",
           "declared_at": null,
           "declared_on_time": null,
+          "result": "held",
+          "notes": "RESULT: held, @Nels8951 141.78 to @nichigh 86.34. No lock recorded; chat unverified."
+        },
+        {
+          "week": 14,
+          "holder_user_id": "1124740547148763136",
+          "holder_display_name": "Nels8951",
+          "locked_player_id": null,
+          "locked_player_name": null,
+          "locked_into_opponent_user_id": "890091625635061760",
+          "declared_at": null,
+          "declared_on_time": null,
           "result": null,
           "notes": "No lock recorded; chat unverified."
         }
