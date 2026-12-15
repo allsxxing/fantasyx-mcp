@@ -177,8 +177,8 @@
           "locked_into_opponent_user_id": "890091625635061760",
           "declared_at": null,
           "declared_on_time": null,
-          "result": null,
-          "notes": "No lock recorded; chat unverified."
+          "result": "held",
+          "notes": "RESULT: held, @Nels8951 181.94 to @AJk12 94.62. No lock recorded; chat unverified."
         }
       ]
     }
