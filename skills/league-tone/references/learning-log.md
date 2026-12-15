@@ -10,6 +10,7 @@ One row per candidate update.
 
 | 2026-11-30 | rebuild-scan | Baseline scan complete. No new patterns promoted. | held | Updater ready. Promote only on 2+ repeats or explicit lock. |
 | 2026-12-07 | rebuild-scan | Baseline scan complete. No new patterns promoted. | held | Updater ready. Promote only on 2+ repeats or explicit lock. |
-last_run: 2026-12-07
+| 2026-12-15 | rebuild-scan | Baseline scan complete. No new patterns promoted. | held | Updater ready. Promote only on 2+ repeats or explicit lock. |
+last_run: 2026-12-15
 
 Promote to SKILL.md only on 2+ approved repeats or explicit GJ lock.
