@@ -1,11 +1,28 @@
+<div align="center">
+
+<img src="https://skills.allsxxing.com/brand/xx-circle.gif" alt="ALL SEEING EYES XX logo" width="160" />
+
 # FantasyX MCP
 
-**League HQ + remote MCP server for the Sleeper fantasy football league 🔟 FOR $10❌**
+**LEAGUE HQ + REMOTE MCP SERVER FOR THE SLEEPER FANTASY FOOTBALL LEAGUE 🔟 FOR $10❌**
 
-Versioned bylaws, the signature ❌ Champion sabotage mechanic, dues, season history, and live Sleeper data — all queryable by any MCP client.
+Versioned bylaws, the signature ❌ Champion sabotage mechanic, dues, season history, and live Sleeper data. All queryable by any MCP client.
 
-**Live:** [https://fantasyx-mcp.vercel.app](https://fantasyx-mcp.vercel.app)  
+[![MCP](https://img.shields.io/badge/MCP-fantasyx--mcp.vercel.app-111111?style=for-the-badge&logo=modelcontextprotocol&logoColor=white)](https://fantasyx-mcp.vercel.app/api/mcp)
+[![League](https://img.shields.io/badge/LEAGUE-10_FOR_%2410-EDBE1E?style=for-the-badge&logoColor=black)](https://fantasyx-mcp.vercel.app)
+[![Sleeper](https://img.shields.io/badge/SLEEPER-LIVE_SYNC-36A847?style=for-the-badge&logoColor=white)](https://sleeper.com)
+[![ALL SEEING](https://img.shields.io/badge/ALL_SEEING-ALL_SYNCED-DE3584?style=for-the-badge&logoColor=white)](https://skills.allsxxing.com/)
+
+[Live League HQ](https://fantasyx-mcp.vercel.app) ·
+[Quick Connect](#quick-connect) ·
+[What it does](#what-it-does) ·
+[Available Surface](#available-surface) ·
+[Local Development](#local-development)
+
+**Live:** [fantasyx-mcp.vercel.app](https://fantasyx-mcp.vercel.app)
 **MCP Endpoint:** `https://fantasyx-mcp.vercel.app/api/mcp`
+
+</div>
 
 ---
 
@@ -58,7 +75,7 @@ Markdown bylaws, scoring, voice guidelines, commissioner docs, and structured JS
 **Admin endpoint** (`/api/admin/mcp`)  
 Bearer-gated. Adds private payment status + contact data (never committed to git).
 
-**Live scores** (`/api/live/mcp`) — opt-in, off by default  
+**Live scores** (`/api/live/mcp`). opt-in, off by default  
 Returns 404 unless `FANTASYX_LIVE` is exactly `1`. When the flag is on, requires `Authorization: Bearer <FANTASYX_LIVE_TOKEN>` (401 otherwise). Exposes only `nfl_state`, `live_matchups`, and `live_standings` from the public Sleeper API, with a 60-second in-memory cache. The public `/api/mcp` endpoint is unchanged.
 
 ---
@@ -89,7 +106,7 @@ npm run import:icloud   # re-sync rules from source document
 ## Claude Code on the web
 
 - Connect this repo at [claude.ai/code](https://claude.ai/code).
-- Set the env vars listed in `.env.example` in the cloud environment's own secret settings — not in a global shell profile.
+- Set the env vars listed in `.env.example` in the cloud environment's own secret settings. not in a global shell profile.
 - Node 22 is required.
 - Sessions can be driven from the Claude iPhone app and open PRs.
 - Permissions live in `.claude/settings.json`: pushes, merges, and deploys always ask first. Personal overrides go in `.claude/settings.local.json` (gitignored).
@@ -136,3 +153,18 @@ Commissioner: [@allsxxing](https://x.com/allsxxing)
 ## License
 
 Private for now. Contact the commissioner if you want to fork or adapt for your own league.
+
+---
+
+<div align="center">
+
+<img src="https://skills.allsxxing.com/brand/htown.gif" alt="HTOWN" width="140" />
+
+**⚡@allsxxing · ALL SEEING EYES · Houston, Texas**
+
+[League HQ](https://fantasyx-mcp.vercel.app) ·
+[allsxxing.com](https://www.allsxxing.com/) ·
+[skills.allsxxing.com](https://skills.allsxxing.com/) ·
+[@allsxxing](https://x.com/allsxxing)
+
+</div>
