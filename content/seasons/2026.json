@@ -144,7 +144,7 @@
     }
   ],
   "source": "sync-sleeper.mjs — https://api.sleeper.app",
-  "synced_at": "2026-12-15T10:27:17.118Z",
+  "synced_at": "2026-12-21T06:05:09.776Z",
   "roster_changes": {
     "vs_season": "2025",
     "departures": [
@@ -1574,7 +1574,7 @@
     },
     {
       "week": 14,
-      "final": false,
+      "final": true,
       "games": [
         {
           "matchup_id": 1,
@@ -1582,6 +1582,120 @@
             {
               "roster_id": 7,
               "display_name": "kazeemfamuyide",
+              "team_name": null,
+              "points": 150.44
+            },
+            {
+              "roster_id": 10,
+              "display_name": "trappat",
+              "team_name": null,
+              "points": 148.88
+            }
+          ],
+          "winner_roster_id": 7
+        },
+        {
+          "matchup_id": 2,
+          "teams": [
+            {
+              "roster_id": 5,
+              "display_name": "nichigh",
+              "team_name": null,
+              "points": 186.28
+            },
+            {
+              "roster_id": 6,
+              "display_name": "chandran",
+              "team_name": "THE RULER",
+              "points": 133.04
+            }
+          ],
+          "winner_roster_id": 5
+        },
+        {
+          "matchup_id": 3,
+          "teams": [
+            {
+              "roster_id": 1,
+              "display_name": "allsxxing",
+              "team_name": "A$H & TETTIES",
+              "points": 136.28
+            },
+            {
+              "roster_id": 3,
+              "display_name": "anyfoolwilldo",
+              "team_name": null,
+              "points": 129.08
+            }
+          ],
+          "winner_roster_id": 1
+        },
+        {
+          "matchup_id": 4,
+          "teams": [
+            {
+              "roster_id": 8,
+              "display_name": "AJk12",
+              "team_name": "Griddy on ur mamas TDs",
+              "points": 94.62
+            },
+            {
+              "roster_id": 9,
+              "display_name": "Nels8951",
+              "team_name": null,
+              "points": 181.94
+            }
+          ],
+          "winner_roster_id": 9
+        },
+        {
+          "matchup_id": 5,
+          "teams": [
+            {
+              "roster_id": 2,
+              "display_name": "Tristanv10",
+              "team_name": null,
+              "points": 129.66
+            },
+            {
+              "roster_id": 4,
+              "display_name": "Maxwellhiggens",
+              "team_name": "",
+              "points": 166.94
+            }
+          ],
+          "winner_roster_id": 4
+        }
+      ]
+    },
+    {
+      "week": 15,
+      "final": false,
+      "games": [
+        {
+          "matchup_id": 1,
+          "teams": [
+            {
+              "roster_id": 4,
+              "display_name": "Maxwellhiggens",
+              "team_name": "",
+              "points": null
+            },
+            {
+              "roster_id": 9,
+              "display_name": "Nels8951",
+              "team_name": null,
+              "points": null
+            }
+          ],
+          "winner_roster_id": null
+        },
+        {
+          "matchup_id": 2,
+          "teams": [
+            {
+              "roster_id": 2,
+              "display_name": "Tristanv10",
               "team_name": null,
               "points": null
             },
@@ -1595,53 +1709,17 @@
           "winner_roster_id": null
         },
         {
-          "matchup_id": 2,
+          "matchup_id": 4,
           "teams": [
-            {
-              "roster_id": 5,
-              "display_name": "nichigh",
-              "team_name": null,
-              "points": null
-            },
-            {
-              "roster_id": 6,
-              "display_name": "chandran",
-              "team_name": "THE RULER",
-              "points": null
-            }
-          ],
-          "winner_roster_id": null
-        },
-        {
-          "matchup_id": 3,
-          "teams": [
-            {
-              "roster_id": 1,
-              "display_name": "allsxxing",
-              "team_name": "A$H & TETTIES",
-              "points": null
-            },
             {
               "roster_id": 3,
               "display_name": "anyfoolwilldo",
               "team_name": null,
               "points": null
-            }
-          ],
-          "winner_roster_id": null
-        },
-        {
-          "matchup_id": 4,
-          "teams": [
-            {
-              "roster_id": 8,
-              "display_name": "AJk12",
-              "team_name": "Griddy on ur mamas TDs",
-              "points": null
             },
             {
-              "roster_id": 9,
-              "display_name": "Nels8951",
+              "roster_id": 7,
+              "display_name": "kazeemfamuyide",
               "team_name": null,
               "points": null
             }
@@ -1652,15 +1730,15 @@
           "matchup_id": 5,
           "teams": [
             {
-              "roster_id": 2,
-              "display_name": "Tristanv10",
-              "team_name": null,
+              "roster_id": 6,
+              "display_name": "chandran",
+              "team_name": "THE RULER",
               "points": null
             },
             {
-              "roster_id": 4,
-              "display_name": "Maxwellhiggens",
-              "team_name": "",
+              "roster_id": 8,
+              "display_name": "AJk12",
+              "team_name": "Griddy on ur mamas TDs",
               "points": null
             }
           ],
