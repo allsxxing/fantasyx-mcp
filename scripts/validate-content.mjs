@@ -115,6 +115,21 @@ async function main() {
     }
   }
 
+  // playoffs/*.json against chopped.schema.json. Isolated from seasons/*.json on purpose.
+  const choppedSchema = await loadSchema('chopped.schema.json');
+  const playoffsDir = join(CONTENT, 'playoffs');
+  if (existsSync(playoffsDir)) {
+    for (const f of (await readdir(playoffsDir)).filter(f => f.endsWith('.json'))) {
+      const rel = `playoffs/${f}`;
+      const data = JSON.parse(await readFile(join(playoffsDir, f), 'utf8'));
+      const errors = [];
+      validate(data, choppedSchema, rel, errors);
+      checked++;
+      if (errors.length) { failures++; console.error(`✗ ${rel}`); errors.forEach(e => console.error('   ' + e)); }
+      else console.log(`✓ ${rel}`);
+    }
+  }
+
   // Markdown frontmatter presence
   for (const dir of ['chat-templates', 'commissioner']) {
     const d = join(CONTENT, dir);

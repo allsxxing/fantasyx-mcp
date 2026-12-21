@@ -11,6 +11,7 @@
     "start": "next start",
     "import:icloud": "node scripts/import-icloud.mjs",
     "sync:sleeper": "node scripts/sync-sleeper.mjs",
+    "sync:chopped": "node scripts/sync-chopped.mjs",
     "validate": "node scripts/validate-content.mjs",
     "test": "node --experimental-strip-types --test test/*.test.mjs",
     "snapshot:upstream": "node scripts/snapshot-upstream-tools.mjs",
@@ -33,7 +34,7 @@
     "typescript": "^5.7.0"
   },
   "engines": {
-    "node": ">=22.6.0"
+    "node": "24.x"
   },
   "overrides": {
     "mcp-handler": {

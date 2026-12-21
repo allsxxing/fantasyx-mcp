@@ -98,6 +98,7 @@ Live scores stay off unless you export `FANTASYX_LIVE=1` and `FANTASYX_LIVE_TOKE
 npm run build:content   # compile content/ → generated module
 npm run validate        # schema validation on every content file
 npm run sync:sleeper    # refresh seasons + champions from Sleeper API
+npm run sync:chopped    # refresh content/playoffs/2026-chopped.json
 npm run import:icloud   # re-sync rules from source document
 ```
 
@@ -107,7 +108,7 @@ npm run import:icloud   # re-sync rules from source document
 
 - Connect this repo at [claude.ai/code](https://claude.ai/code).
 - Set the env vars listed in `.env.example` in the cloud environment's own secret settings. not in a global shell profile.
-- Node 22 is required.
+- Node 24.x is required.
 - Sessions can be driven from the Claude iPhone app and open PRs.
 - Permissions live in `.claude/settings.json`: pushes, merges, and deploys always ask first. Personal overrides go in `.claude/settings.local.json` (gitignored).
 

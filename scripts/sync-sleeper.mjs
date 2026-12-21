@@ -24,6 +24,9 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deriveKeyDates } from './lib/key-dates.mjs';
 import { advanceXChampion, PROTECTED_WEEK_MAX } from './lib/x-champion.mjs';
+import { mapPool } from './lib/async-pool.mjs';
+import { toStatus as mapStatus } from './lib/sleeper-status.mjs';
+import { labelSeasonBrackets } from './lib/sleeper-brackets.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CONTENT = join(__dirname, '..', 'content');
@@ -31,6 +34,8 @@ const SEASONS = join(CONTENT, 'seasons');
 
 const API = 'https://api.sleeper.app/v1';
 const START_LEAGUE = process.env.FANTASYX_LEAGUE_2026 || '1370188155843526656';
+const DRY_RUN = process.argv.includes('--dry-run');
+const WEEK_FETCH_CONCURRENCY = 4;
 
 const log = (...a) => console.log('[sync]', ...a);
 const warn = (...a) => console.warn('[sync] WARN', ...a);
@@ -44,8 +49,8 @@ async function getJson(path) {
 // Sleeper reports the fantasy playoffs as `post_season`. Our schema has no such value, and the
 // playoffs are still the live season (standings and matchups keep moving), so it maps to
 // in_season. Every status check below goes through toStatus(), never the raw Sleeper value.
-const STATUS_MAP = { pre_draft: 'upcoming', drafting: 'upcoming', in_season: 'in_season', post_season: 'in_season', complete: 'complete' };
-const toStatus = (raw) => STATUS_MAP[raw] ?? raw;
+// Unknown statuses fall back to in_season with a warning so schema validation cannot fail.
+const toStatus = (raw) => mapStatus(raw, warn);
 
 async function fetchBundle(leagueId) {
   const [league, users, rosters] = await Promise.all([
@@ -53,8 +58,8 @@ async function fetchBundle(leagueId) {
     getJson(`/league/${leagueId}/users`),
     getJson(`/league/${leagueId}/rosters`),
   ]);
-  let winnersBracket = null;
-  try { winnersBracket = await getJson(`/league/${leagueId}/winners_bracket`); } catch { /* not available pre-playoffs */ }
+  const winnersBracket = await fetchBracket(leagueId, 'winners');
+  const losersBracket = await fetchBracket(leagueId, 'losers');
   // A league that references a draft MUST return one. Swallowing this error would let a
   // transient Sleeper failure be written as draft_order: null — schema-valid, and therefore
   // committed by CI as a deletion of a real draft order. Fail loudly and keep the last good data.
@@ -66,7 +71,18 @@ async function fetchBundle(leagueId) {
       throw new Error(`draft ${league.draft_id} unavailable; refusing to write incomplete draft data: ${err.message}`);
     }
   }
-  return { league, users, rosters, winnersBracket, draft };
+  return { league, users, rosters, winnersBracket, losersBracket, draft };
+}
+
+async function fetchBracket(leagueId, which) {
+  const path = `/league/${leagueId}/${which}_bracket`;
+  try {
+    const data = await getJson(path);
+    return { data, error: null };
+  } catch (err) {
+    warn(`${which}_bracket fetch failed for league ${leagueId}: ${err.message}`);
+    return { data: null, error: err.message };
+  }
 }
 
 function membersOf({ users, rosters }) {
@@ -83,9 +99,10 @@ function resolveChampion({ league, users, rosters, winnersBracket }) {
   let rosterId = league.metadata?.latest_league_winner_roster_id
     ? Number(league.metadata.latest_league_winner_roster_id)
     : null;
-  if (!rosterId && Array.isArray(winnersBracket) && winnersBracket.length) {
+  const bracketRows = Array.isArray(winnersBracket?.data) ? winnersBracket.data : winnersBracket;
+  if (!rosterId && Array.isArray(bracketRows) && bracketRows.length) {
     // championship match is the highest round with a winner in slot p===1
-    const final = winnersBracket.filter(m => m.p === 1).sort((a, b) => b.r - a.r)[0];
+    const final = bracketRows.filter(m => m.p === 1).sort((a, b) => b.r - a.r)[0];
     if (final?.w) rosterId = final.w;
   }
   if (!rosterId) return null;
@@ -112,6 +129,10 @@ async function writeIfChanged(path, obj) {
     const existing = JSON.parse(await readFile(path, 'utf8'));
     if (stable(existing) === stable(obj)) return false;
   } catch { /* missing or unparseable — fall through and write */ }
+  if (DRY_RUN) {
+    log('dry-run: would write', path);
+    return true;
+  }
   await writeFile(path, JSON.stringify(obj, null, 2) + '\n', 'utf8');
   return true;
 }
@@ -181,20 +202,29 @@ function standingsOf({ rosters }, members) {
 
 async function matchupsOf(leagueId, currentWeek, members) {
   const byRoster = new Map(members.map(m => [m.roster_id, m]));
-  const weeks = [];
-  for (let week = 1; week <= currentWeek; week++) {
-    const final = week < currentWeek;
+  const weekNums = Array.from({ length: currentWeek }, (_, i) => i + 1);
+  const fetched = await mapPool(weekNums, WEEK_FETCH_CONCURRENCY, async (week) => {
     const rows = await getJson(`/league/${leagueId}/matchups/${week}`);
+    return { week, rows };
+  });
+
+  return fetched.map(({ week, rows }) => {
+    const final = week < currentWeek;
     const groups = new Map();
+    const byes = [];
     for (const r of rows ?? []) {
-      if (r.matchup_id == null) continue;
-      if (!groups.has(r.matchup_id)) groups.set(r.matchup_id, []);
-      groups.get(r.matchup_id).push({
+      const team = {
         roster_id: r.roster_id,
         display_name: byRoster.get(r.roster_id)?.display_name ?? null,
         team_name: byRoster.get(r.roster_id)?.team_name ?? null,
         points: final ? (r.points ?? null) : null,
-      });
+      };
+      if (r.matchup_id == null) {
+        byes.push({ ...team, bye: true });
+        continue;
+      }
+      if (!groups.has(r.matchup_id)) groups.set(r.matchup_id, []);
+      groups.get(r.matchup_id).push(team);
     }
     const games = [...groups.entries()].sort((a, b) => a[0] - b[0]).map(([matchup_id, teams]) => {
       teams.sort((a, b) => a.roster_id - b.roster_id);
@@ -204,9 +234,13 @@ async function matchupsOf(leagueId, currentWeek, members) {
       }
       return { matchup_id, teams, winner_roster_id };
     });
-    weeks.push({ week, final, games });
-  }
-  return weeks;
+    const weekOut = { week, final, games };
+    if (byes.length) {
+      byes.sort((a, b) => a.roster_id - b.roster_id);
+      weekOut.byes = byes;
+    }
+    return weekOut;
+  });
 }
 
 async function walkChain(startId, maxDepth = 6) {
@@ -291,6 +325,24 @@ async function main() {
         throw new Error(`standings/matchups unavailable; refusing to write partial season data: ${err.message}`);
       }
     }
+
+    const rawStatus = lg.status;
+    const playoffsLive = rawStatus === 'post_season' || rawStatus === 'complete';
+    if (bundle.winnersBracket?.error || bundle.losersBracket?.error) {
+      const detail = [bundle.winnersBracket?.error, bundle.losersBracket?.error].filter(Boolean).join('; ');
+      if (i === 0 && playoffsLive) {
+        throw new Error(`bracket fetch failed for current season; refusing to write incomplete playoff data: ${detail}`);
+      }
+      warn(`season ${season}: bracket fetch incomplete (${detail})`);
+    }
+    out.brackets = labelSeasonBrackets({
+      winners: bundle.winnersBracket?.data ?? null,
+      losers: bundle.losersBracket?.data ?? null,
+      playoffWeekStart: lg.settings?.playoff_week_start ?? null,
+      members,
+    });
+    if (bundle.winnersBracket?.error) out.brackets.winners_error = bundle.winnersBracket.error;
+    if (bundle.losersBracket?.error) out.brackets.losers_error = bundle.losersBracket.error;
 
     const changed = await writeIfChanged(join(SEASONS, `${season}.json`), out);
     written.push(`${season} (${status}${champion ? `, champ: ${champion.display_name}` : ''}${changed ? '' : ', unchanged'})`);

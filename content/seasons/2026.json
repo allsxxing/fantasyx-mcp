@@ -144,7 +144,7 @@
     }
   ],
   "source": "sync-sleeper.mjs — https://api.sleeper.app",
-  "synced_at": "2026-12-21T06:05:09.776Z",
+  "synced_at": "2026-12-21T08:41:46.331Z",
   "roster_changes": {
     "vs_season": "2025",
     "departures": [
@@ -1744,7 +1744,341 @@
           ],
           "winner_roster_id": null
         }
+      ],
+      "byes": [
+        {
+          "roster_id": 1,
+          "display_name": "allsxxing",
+          "team_name": "A$H & TETTIES",
+          "points": null,
+          "bye": true
+        },
+        {
+          "roster_id": 5,
+          "display_name": "nichigh",
+          "team_name": null,
+          "points": null,
+          "bye": true
+        }
       ]
     }
-  ]
+  ],
+  "brackets": {
+    "playoff_week_start": 15,
+    "winners": {
+      "kind": "playoff",
+      "available": true,
+      "games": [
+        {
+          "kind": "playoff",
+          "round": 1,
+          "week": 15,
+          "match_id": 1,
+          "place": null,
+          "t1": {
+            "roster_id": 4,
+            "display_name": "Maxwellhiggens",
+            "team_name": "",
+            "from": null,
+            "bye": false
+          },
+          "t2": {
+            "roster_id": 9,
+            "display_name": "Nels8951",
+            "team_name": null,
+            "from": null,
+            "bye": false
+          },
+          "winner_roster_id": null,
+          "loser_roster_id": null
+        },
+        {
+          "kind": "playoff",
+          "round": 1,
+          "week": 15,
+          "match_id": 2,
+          "place": null,
+          "t1": {
+            "roster_id": 2,
+            "display_name": "Tristanv10",
+            "team_name": null,
+            "from": null,
+            "bye": false
+          },
+          "t2": {
+            "roster_id": 10,
+            "display_name": "trappat",
+            "team_name": null,
+            "from": null,
+            "bye": false
+          },
+          "winner_roster_id": null,
+          "loser_roster_id": null
+        },
+        {
+          "kind": "playoff",
+          "round": 2,
+          "week": 16,
+          "match_id": 3,
+          "place": null,
+          "t1": {
+            "roster_id": 5,
+            "display_name": "nichigh",
+            "team_name": null,
+            "from": null,
+            "bye": false
+          },
+          "t2": {
+            "roster_id": null,
+            "display_name": null,
+            "team_name": null,
+            "from": {
+              "w": 1
+            },
+            "bye": false
+          },
+          "winner_roster_id": null,
+          "loser_roster_id": null
+        },
+        {
+          "kind": "playoff",
+          "round": 2,
+          "week": 16,
+          "match_id": 4,
+          "place": null,
+          "t1": {
+            "roster_id": 1,
+            "display_name": "allsxxing",
+            "team_name": "A$H & TETTIES",
+            "from": null,
+            "bye": false
+          },
+          "t2": {
+            "roster_id": null,
+            "display_name": null,
+            "team_name": null,
+            "from": {
+              "w": 2
+            },
+            "bye": false
+          },
+          "winner_roster_id": null,
+          "loser_roster_id": null
+        },
+        {
+          "kind": "playoff",
+          "round": 2,
+          "week": 16,
+          "match_id": 5,
+          "place": 5,
+          "t1": {
+            "roster_id": null,
+            "display_name": null,
+            "team_name": null,
+            "from": {
+              "l": 1
+            },
+            "bye": false
+          },
+          "t2": {
+            "roster_id": null,
+            "display_name": null,
+            "team_name": null,
+            "from": {
+              "l": 2
+            },
+            "bye": false
+          },
+          "winner_roster_id": null,
+          "loser_roster_id": null
+        },
+        {
+          "kind": "playoff",
+          "round": 3,
+          "week": 17,
+          "match_id": 6,
+          "place": 1,
+          "t1": {
+            "roster_id": null,
+            "display_name": null,
+            "team_name": null,
+            "from": {
+              "w": 3
+            },
+            "bye": false
+          },
+          "t2": {
+            "roster_id": null,
+            "display_name": null,
+            "team_name": null,
+            "from": {
+              "w": 4
+            },
+            "bye": false
+          },
+          "winner_roster_id": null,
+          "loser_roster_id": null
+        },
+        {
+          "kind": "playoff",
+          "round": 3,
+          "week": 17,
+          "match_id": 7,
+          "place": 3,
+          "t1": {
+            "roster_id": null,
+            "display_name": null,
+            "team_name": null,
+            "from": {
+              "l": 3
+            },
+            "bye": false
+          },
+          "t2": {
+            "roster_id": null,
+            "display_name": null,
+            "team_name": null,
+            "from": {
+              "l": 4
+            },
+            "bye": false
+          },
+          "winner_roster_id": null,
+          "loser_roster_id": null
+        }
+      ],
+      "byes_by_round": {
+        "1": [
+          {
+            "roster_id": 1,
+            "display_name": "allsxxing",
+            "team_name": "A$H & TETTIES",
+            "bye": true,
+            "round": 1,
+            "week": 15
+          },
+          {
+            "roster_id": 5,
+            "display_name": "nichigh",
+            "team_name": null,
+            "bye": true,
+            "round": 1,
+            "week": 15
+          }
+        ],
+        "2": [],
+        "3": []
+      }
+    },
+    "losers": {
+      "kind": "consolation",
+      "available": true,
+      "games": [
+        {
+          "kind": "consolation",
+          "round": 1,
+          "week": 15,
+          "match_id": 1,
+          "place": null,
+          "t1": {
+            "roster_id": 7,
+            "display_name": "kazeemfamuyide",
+            "team_name": null,
+            "from": null,
+            "bye": false
+          },
+          "t2": {
+            "roster_id": 3,
+            "display_name": "anyfoolwilldo",
+            "team_name": null,
+            "from": null,
+            "bye": false
+          },
+          "winner_roster_id": null,
+          "loser_roster_id": null
+        },
+        {
+          "kind": "consolation",
+          "round": 1,
+          "week": 15,
+          "match_id": 2,
+          "place": null,
+          "t1": {
+            "roster_id": 6,
+            "display_name": "chandran",
+            "team_name": "THE RULER",
+            "from": null,
+            "bye": false
+          },
+          "t2": {
+            "roster_id": 8,
+            "display_name": "AJk12",
+            "team_name": "Griddy on ur mamas TDs",
+            "from": null,
+            "bye": false
+          },
+          "winner_roster_id": null,
+          "loser_roster_id": null
+        },
+        {
+          "kind": "consolation",
+          "round": 2,
+          "week": 16,
+          "match_id": 3,
+          "place": 1,
+          "t1": {
+            "roster_id": null,
+            "display_name": null,
+            "team_name": null,
+            "from": {
+              "w": 1
+            },
+            "bye": false
+          },
+          "t2": {
+            "roster_id": null,
+            "display_name": null,
+            "team_name": null,
+            "from": {
+              "w": 2
+            },
+            "bye": false
+          },
+          "winner_roster_id": null,
+          "loser_roster_id": null
+        },
+        {
+          "kind": "consolation",
+          "round": 2,
+          "week": 16,
+          "match_id": 4,
+          "place": 3,
+          "t1": {
+            "roster_id": null,
+            "display_name": null,
+            "team_name": null,
+            "from": {
+              "l": 1
+            },
+            "bye": false
+          },
+          "t2": {
+            "roster_id": null,
+            "display_name": null,
+            "team_name": null,
+            "from": {
+              "l": 2
+            },
+            "bye": false
+          },
+          "winner_roster_id": null,
+          "loser_roster_id": null
+        }
+      ],
+      "byes_by_round": {
+        "1": [],
+        "2": []
+      }
+    }
+  }
 }

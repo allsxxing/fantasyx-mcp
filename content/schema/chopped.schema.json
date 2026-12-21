@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "chopped.schema.json",
+  "title": "Playoff Chopped",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["season", "kind", "league_id", "status", "members", "rounds", "survival"],
+  "properties": {
+    "season": { "type": "string" },
+    "kind": { "type": "string", "enum": ["playoff_chopped"] },
+    "name": { "type": ["string", "null"] },
+    "league_id": { "type": "string" },
+    "cloned_from": { "type": ["string", "null"] },
+    "previous_league_id": { "type": ["string", "null"] },
+    "status": { "type": "string" },
+    "season_type": { "type": ["string", "null"] },
+    "playoff_format": { "type": ["number", "null"] },
+    "bracket_id": { "type": ["number", "string", "null"] },
+    "num_teams": { "type": ["number", "null"] },
+    "member_count": { "type": "number" },
+    "roster_positions": { "type": "array", "items": { "type": "string" } },
+    "waiver_budget": { "type": ["number", "null"] },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["user_id", "display_name"],
+        "properties": {
+          "user_id": { "type": "string" },
+          "display_name": { "type": ["string", "null"] },
+          "team_name": { "type": ["string", "null"] },
+          "roster_id": { "type": ["number", "null"] }
+        }
+      }
+    },
+    "draft": {
+      "type": ["object", "null"],
+      "additionalProperties": true,
+      "properties": {
+        "draft_id": { "type": ["string", "null"] },
+        "status": { "type": ["string", "null"] },
+        "start_time": { "type": ["number", "null"] }
+      }
+    },
+    "rounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["round", "name", "standings"],
+        "properties": {
+          "round": { "type": "number" },
+          "name": { "type": "string" },
+          "matchup_week": { "type": ["number", "null"] },
+          "final": { "type": "boolean" },
+          "standings": { "type": "array" }
+        }
+      }
+    },
+    "survival": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["roster_id", "status"],
+        "properties": {
+          "roster_id": { "type": "number" },
+          "status": { "type": "string" }
+        }
+      }
+    }
+  }
+}

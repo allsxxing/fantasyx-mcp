@@ -22,13 +22,15 @@ name: Sync Sleeper → Content → Calendar
 on:
   workflow_dispatch:
   schedule:
-    # Preseason through the regular season: daily 13:00 UTC, in phase Aug 1 – Jan 10
+    # Preseason through Playoff Chopped: daily 13:00 UTC, in phase Aug 1 through Feb 14
     # (the window wraps the year). Also catches draft randomization and the last open seat.
     - cron: '0 13 * * *'
-    # In-season keep-alive: Tuesday 13:00 UTC (~8am CT). Same Sep 11 – Jan 10 window as before.
+    # In-season keep-alive: Tuesday 13:00 UTC (~8am CT). Sep 11 through Feb 14.
     - cron: '0 13 * * 2'
-    # In-season, after Monday Night Football: Tuesday 06:00 UTC (~1am CT), Sep 11 – Jan 10.
+    # After Monday Night Football, and Chopped overnight cadence: Tuesday 06:00 UTC.
     - cron: '0 6 * * 2'
+    # Playoff Chopped extra cadence: 06:00 UTC daily from Jan 11 through Feb 14.
+    - cron: '0 6 * * *'
     # Offseason baseline: the 1st of each month.
     - cron: '0 13 1 * *'
 
@@ -50,7 +52,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
           cache: npm
 
       # Cron entries fire year-round, so each one is gated to the phase it was written for.
@@ -65,12 +67,14 @@ jobs:
           fi
           MD=$(date -u +%m%d)
           case "$SCHED" in
-            # Preseason through regular season: Aug 1 – Jan 10 (wraps the year end)
-            '0 13 * * *')    { [ "$MD" \> "0731" ] || [ "$MD" \< "0111" ]; } && OK=1 ;;
-            # In-season keep-alive and post-MNF: Sep 11 – Jan 10 (wraps the year end)
-            '0 13 * * 2'|'0 6 * * 2')    { [ "$MD" \> "0910" ] || [ "$MD" \< "0111" ]; } && OK=1 ;;
-            # Offseason: Jan 11 – Jul 31
-            '0 13 1 * *')    [ "$MD" \> "0110" ] && [ "$MD" \< "0801" ] && OK=1 ;;
+            # Preseason through Playoff Chopped: Aug 1 through Feb 14 (wraps the year end)
+            '0 13 * * *')    { [ "$MD" \> "0731" ] || [ "$MD" \< "0215" ]; } && OK=1 ;;
+            # In-season keep-alive and post-MNF: Sep 11 through Feb 14 (wraps the year end)
+            '0 13 * * 2'|'0 6 * * 2')    { [ "$MD" \> "0910" ] || [ "$MD" \< "0215" ]; } && OK=1 ;;
+            # Chopped overnight cadence: Jan 11 through Feb 14
+            '0 6 * * *')     [ "$MD" \> "0110" ] && [ "$MD" \< "0215" ] && OK=1 ;;
+            # Offseason: Feb 15 through Jul 31
+            '0 13 1 * *')    [ "$MD" \> "0214" ] && [ "$MD" \< "0801" ] && OK=1 ;;
           esac
           if [ "${OK:-0}" = "1" ]; then
             echo "In phase for '$SCHED' (today $MD) — syncing."
@@ -86,6 +90,10 @@ jobs:
       - name: Sync from Sleeper
         if: steps.gate.outputs.run == 'true'
         run: npm run sync:sleeper
+
+      - name: Sync Playoff Chopped
+        if: steps.gate.outputs.run == 'true'
+        run: npm run sync:chopped
 
       # Gate: never push content that fails its JSON Schema. A red validate here means the
       # sync produced something the MCP server would serve incorrectly.
