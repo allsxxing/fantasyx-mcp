@@ -41,7 +41,11 @@ async function getJson(path) {
   return res.json();
 }
 
-const STATUS_MAP = { pre_draft: 'upcoming', drafting: 'upcoming', in_season: 'in_season', complete: 'complete' };
+// Sleeper reports the fantasy playoffs as `post_season`. Our schema has no such value, and the
+// playoffs are still the live season (standings and matchups keep moving), so it maps to
+// in_season. Every status check below goes through toStatus(), never the raw Sleeper value.
+const STATUS_MAP = { pre_draft: 'upcoming', drafting: 'upcoming', in_season: 'in_season', post_season: 'in_season', complete: 'complete' };
+const toStatus = (raw) => STATUS_MAP[raw] ?? raw;
 
 async function fetchBundle(leagueId) {
   const [league, users, rosters] = await Promise.all([
@@ -240,7 +244,7 @@ async function main() {
     const bundle = chain[i];
     const lg = bundle.league;
     const season = lg.season;
-    const status = STATUS_MAP[lg.status] ?? lg.status;
+    const status = toStatus(lg.status);
     const members = membersOf(bundle);
     const champion = status === 'complete' ? resolveChampion(bundle) : null;
 
@@ -276,7 +280,7 @@ async function main() {
       };
     }
 
-    if (i === 0 && lg.status === 'in_season') {
+    if (i === 0 && status === 'in_season') {
       try {
         const state = await getJson('/state/nfl');
         const currentWeek = Number(state.display_week ?? state.week ?? 0);
@@ -303,7 +307,7 @@ async function main() {
 // Fill final-week belt results and append the next holder. Weeks 1–7 stay as written.
 // A failure here aborts the process before CI commits, same as a partial standings write.
 async function syncXChampion(bundle) {
-  const status = bundle.league.status;
+  const status = toStatus(bundle.league.status);
   if (status !== 'in_season' && status !== 'complete') {
     log('belt skipped — league status', status);
     return;
