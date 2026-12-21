@@ -161,6 +161,7 @@ src/
 scripts/
   import-icloud.mjs    one-time: iCloud corpus → content/
   sync-sleeper.mjs     Sleeper chain walk (previous_league_id) → seasons/rosters/managers
+  sync-chopped.mjs     Isolated Playoff Chopped sync → content/playoffs/2026-chopped.json
   build-content.mjs    content/ → generated module; derives manifest from directory listing
   validate-content.mjs every content file against its schema
 ```

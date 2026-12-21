@@ -4,6 +4,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { getDocument, listDocuments } from "@/lib/content";
 import { registerAdminTools } from "./admin-tools";
+import { registerChoppedTools } from "./chopped-tools";
 import { registerContentTools } from "./content-tools";
 import { registerSleeperTools } from "./sleeper-tools";
 
@@ -36,5 +37,6 @@ function registerDocumentResources(server: McpServer): void {
 export function registerPublicTools(server: McpServer): void {
   registerContentTools(server);
   registerSleeperTools(server);
+  registerChoppedTools(server);
   registerDocumentResources(server);
 }

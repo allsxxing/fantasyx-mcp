@@ -67,6 +67,8 @@ async function main() {
       const key = rel.replace(/\.json$/, '');
       data[key] = JSON.parse(raw);
       dataKeys.push(key);
+      // Only content/seasons/*.json belongs in the HQ season list.
+      // content/playoffs/*.json is bundled under its own key and must not collide.
       if (key.startsWith('seasons/')) seasons.push(key.replace('seasons/', ''));
     } else if (ext === '.md') {
       const key = rel.replace(/\.md$/, '');

@@ -42,6 +42,21 @@ interface Season {
   member_count: number;
 }
 
+interface ChoppedView {
+  name: string | null;
+  status: string | null;
+  member_count: number;
+  waiver_budget: number | null;
+  roster_positions: string[];
+  draft: { status: string | null; start_time: number | null } | null;
+  survival: Array<{
+    display_name: string | null;
+    team_name: string | null;
+    status: string;
+    faab_remaining: number | null;
+  }>;
+}
+
 interface XChampionWeek {
   week: number;
   holder_user_id?: string | null;
@@ -120,6 +135,7 @@ export default async function Home() {
   const inviteUrl = links?.sleeper_invite ?? league.invite_url;
   const duesUrl = links?.leaguesafe ?? "#";
   const currentSeason = seasons.find((s) => s.season === currentXSeason);
+  const chopped = getData<ChoppedView>("playoffs/2026-chopped");
   const rulesBody = rulesDoc?.body.replace(/^#\s+.+\n/, "") ?? "";
 
   const sections = splitSections(rulesBody);
@@ -177,6 +193,7 @@ export default async function Home() {
           <div className="logo">{league.display_name}</div>
           <nav className="nav-links">
             <a href="#champions">CHAMPIONS</a>
+            <a href="#chopped">CHOPPED</a>
             <a href="#x-belt">❌-BELT</a>
             <a href="#calendar">🏆 CALENDAR</a>
             <a href="#rules">RULES</a>
@@ -283,6 +300,45 @@ export default async function Home() {
             ))}
           </div>
         </section>
+
+        {chopped && (
+          <section id="chopped">
+            <h2 className="section-title">Playoff Chopped</h2>
+            <TerminalBlock
+              title="CHOPPED_PLUS_CREWED.SYS"
+              cursor={false}
+              commands={[
+                {
+                  command: "cat chopped_status",
+                  output: [
+                    `League: ${chopped.name ?? "chopped+$CREWED"}`,
+                    `Status: ${chopped.status ?? "unknown"}`,
+                    `Teams: ${chopped.member_count}`,
+                    `FAAB: ${chopped.waiver_budget ?? "pending"}`,
+                    `Roster: ${(chopped.roster_positions ?? []).join("/") || "pending"}`,
+                    `Draft status: ${chopped.draft?.status ?? "pending"}`,
+                    `Draft start: ${
+                      chopped.draft?.start_time
+                        ? `${new Date(chopped.draft.start_time).toLocaleString("en-US", { timeZone: "America/Chicago" })} CT`
+                        : "not set"
+                    }`,
+                  ],
+                },
+                {
+                  command: "cat survival",
+                  output:
+                    chopped.survival?.length > 0
+                      ? chopped.survival.map(
+                          (row) =>
+                            `${row.display_name ?? "TBD"}: ${row.status}` +
+                            (row.faab_remaining != null ? ` · FAAB ${row.faab_remaining}` : ""),
+                        )
+                      : ["No chopped survival rows yet."],
+                },
+              ]}
+            />
+          </section>
+        )}
       </div>
 
       <div className="marquee-container">

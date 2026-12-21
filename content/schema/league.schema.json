@@ -25,6 +25,23 @@
         "handle": { "type": "string" }
       }
     },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id", "kind", "league_id"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string" },
+          "name": { "type": "string" },
+          "season": { "type": "string" },
+          "league_id": { "type": "string" },
+          "cloned_from": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
     "season_chain": {
       "type": "array",
       "items": {

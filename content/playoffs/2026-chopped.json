@@ -1,0 +1,449 @@
+{
+  "season": "2026",
+  "kind": "playoff_chopped",
+  "name": "chopped+$CREWED",
+  "league_id": "1439110675665285120",
+  "cloned_from": "1370188155843526656",
+  "previous_league_id": null,
+  "status": "pre_draft",
+  "season_type": "post",
+  "playoff_format": 2,
+  "bracket_id": null,
+  "num_teams": 10,
+  "member_count": 10,
+  "roster_positions": [
+    "SUPER_FLEX",
+    "RB",
+    "WR",
+    "FLEX",
+    "FLEX",
+    "FLEX",
+    "BN"
+  ],
+  "waiver_budget": 200,
+  "waiver_type": 2,
+  "members": [
+    {
+      "user_id": "1058575263971250176",
+      "display_name": "allsxxing",
+      "team_name": null,
+      "roster_id": 1
+    },
+    {
+      "user_id": "855678858756734976",
+      "display_name": "Tristanv10",
+      "team_name": null,
+      "roster_id": 2
+    },
+    {
+      "user_id": "467531644052434944",
+      "display_name": "anyfoolwilldo",
+      "team_name": null,
+      "roster_id": 3
+    },
+    {
+      "user_id": "1117902191370547200",
+      "display_name": "Maxwellhiggens",
+      "team_name": null,
+      "roster_id": 4
+    },
+    {
+      "user_id": "1133247206179442688",
+      "display_name": "nichigh",
+      "team_name": null,
+      "roster_id": 5
+    },
+    {
+      "user_id": "744014760877662208",
+      "display_name": "chandran",
+      "team_name": null,
+      "roster_id": 6
+    },
+    {
+      "user_id": "1005194894908018688",
+      "display_name": "kazeemfamuyide",
+      "team_name": null,
+      "roster_id": 7
+    },
+    {
+      "user_id": "890091625635061760",
+      "display_name": "AJk12",
+      "team_name": null,
+      "roster_id": 8
+    },
+    {
+      "user_id": "1124740547148763136",
+      "display_name": "Nels8951",
+      "team_name": null,
+      "roster_id": 9
+    },
+    {
+      "user_id": "729199653513433088",
+      "display_name": "trappat",
+      "team_name": null,
+      "roster_id": 10
+    }
+  ],
+  "draft": {
+    "draft_id": "1439110677837938688",
+    "status": "pre_draft",
+    "type": "snake",
+    "start_time": null,
+    "rounds": 7,
+    "pick_timer_seconds": 120,
+    "draft_order": null
+  },
+  "detection": {
+    "week_mapping": null,
+    "week_map": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null
+    },
+    "matchup_id_null": null,
+    "elimination_flag": {
+      "present": false,
+      "roster_ids": []
+    }
+  },
+  "chop_counts": [
+    4,
+    2,
+    2,
+    1
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "name": "Wild Card",
+      "matchup_week": null,
+      "nfl_post_week": 1,
+      "final": false,
+      "published": false,
+      "matchup_id_null": null,
+      "chop_count": 4,
+      "chop_line_points": null,
+      "chop_margin": null,
+      "chopped_roster_ids": [],
+      "surviving_roster_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "nfl": {
+        "available": false,
+        "playing_teams": [],
+        "bye_teams": [],
+        "eliminated_teams": [],
+        "field_teams": []
+      },
+      "waiver_drops": [],
+      "standings": []
+    },
+    {
+      "round": 2,
+      "name": "Divisional",
+      "matchup_week": null,
+      "nfl_post_week": 2,
+      "final": false,
+      "published": false,
+      "matchup_id_null": null,
+      "chop_count": 2,
+      "chop_line_points": null,
+      "chop_margin": null,
+      "chopped_roster_ids": [],
+      "surviving_roster_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "nfl": {
+        "available": false,
+        "playing_teams": [],
+        "bye_teams": [],
+        "eliminated_teams": [],
+        "field_teams": []
+      },
+      "waiver_drops": [],
+      "standings": []
+    },
+    {
+      "round": 3,
+      "name": "Conference",
+      "matchup_week": null,
+      "nfl_post_week": 3,
+      "final": false,
+      "published": false,
+      "matchup_id_null": null,
+      "chop_count": 2,
+      "chop_line_points": null,
+      "chop_margin": null,
+      "chopped_roster_ids": [],
+      "surviving_roster_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "nfl": {
+        "available": false,
+        "playing_teams": [],
+        "bye_teams": [],
+        "eliminated_teams": [],
+        "field_teams": []
+      },
+      "waiver_drops": [],
+      "standings": []
+    },
+    {
+      "round": 4,
+      "name": "Super Bowl",
+      "matchup_week": null,
+      "nfl_post_week": 4,
+      "final": false,
+      "published": false,
+      "matchup_id_null": null,
+      "chop_count": 1,
+      "chop_line_points": null,
+      "chop_margin": null,
+      "chopped_roster_ids": [],
+      "surviving_roster_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "nfl": {
+        "available": false,
+        "playing_teams": [],
+        "bye_teams": [],
+        "eliminated_teams": [],
+        "field_teams": []
+      },
+      "waiver_drops": [],
+      "standings": []
+    }
+  ],
+  "survival": [
+    {
+      "roster_id": 1,
+      "user_id": "1058575263971250176",
+      "display_name": "allsxxing",
+      "team_name": null,
+      "status": "alive",
+      "chopped_round": null,
+      "faab_remaining": 200,
+      "waiver_budget_used": 0,
+      "players": [],
+      "starters": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "roster_id": 2,
+      "user_id": "855678858756734976",
+      "display_name": "Tristanv10",
+      "team_name": null,
+      "status": "alive",
+      "chopped_round": null,
+      "faab_remaining": 200,
+      "waiver_budget_used": 0,
+      "players": [],
+      "starters": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "roster_id": 3,
+      "user_id": "467531644052434944",
+      "display_name": "anyfoolwilldo",
+      "team_name": null,
+      "status": "alive",
+      "chopped_round": null,
+      "faab_remaining": 200,
+      "waiver_budget_used": 0,
+      "players": [],
+      "starters": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "roster_id": 4,
+      "user_id": "1117902191370547200",
+      "display_name": "Maxwellhiggens",
+      "team_name": null,
+      "status": "alive",
+      "chopped_round": null,
+      "faab_remaining": 200,
+      "waiver_budget_used": 0,
+      "players": [],
+      "starters": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "roster_id": 5,
+      "user_id": "1133247206179442688",
+      "display_name": "nichigh",
+      "team_name": null,
+      "status": "alive",
+      "chopped_round": null,
+      "faab_remaining": 200,
+      "waiver_budget_used": 0,
+      "players": [],
+      "starters": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "roster_id": 6,
+      "user_id": "744014760877662208",
+      "display_name": "chandran",
+      "team_name": null,
+      "status": "alive",
+      "chopped_round": null,
+      "faab_remaining": 200,
+      "waiver_budget_used": 0,
+      "players": [],
+      "starters": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "roster_id": 7,
+      "user_id": "1005194894908018688",
+      "display_name": "kazeemfamuyide",
+      "team_name": null,
+      "status": "alive",
+      "chopped_round": null,
+      "faab_remaining": 200,
+      "waiver_budget_used": 0,
+      "players": [],
+      "starters": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "roster_id": 8,
+      "user_id": "890091625635061760",
+      "display_name": "AJk12",
+      "team_name": null,
+      "status": "alive",
+      "chopped_round": null,
+      "faab_remaining": 200,
+      "waiver_budget_used": 0,
+      "players": [],
+      "starters": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "roster_id": 9,
+      "user_id": "1124740547148763136",
+      "display_name": "Nels8951",
+      "team_name": null,
+      "status": "alive",
+      "chopped_round": null,
+      "faab_remaining": 200,
+      "waiver_budget_used": 0,
+      "players": [],
+      "starters": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "roster_id": 10,
+      "user_id": "729199653513433088",
+      "display_name": "trappat",
+      "team_name": null,
+      "status": "alive",
+      "chopped_round": null,
+      "faab_remaining": 200,
+      "waiver_budget_used": 0,
+      "players": [],
+      "starters": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "champion": null,
+  "source": "sync-chopped.mjs: https://api.sleeper.app",
+  "synced_at": "2026-12-21T08:42:16.744Z"
+}
