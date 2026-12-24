@@ -88,7 +88,7 @@
     "draft_id": "1439110677837938688",
     "status": "pre_draft",
     "type": "snake",
-    "start_time": null,
+    "start_time": 1800061200000,
     "rounds": 7,
     "pick_timer_seconds": 120,
     "draft_order": null
@@ -445,5 +445,5 @@
   ],
   "champion": null,
   "source": "sync-chopped.mjs: https://api.sleeper.app",
-  "synced_at": "2026-12-21T08:42:16.744Z"
+  "synced_at": "2026-12-24T19:20:31.885Z"
 }
